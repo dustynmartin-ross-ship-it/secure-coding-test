@@ -1,0 +1,16 @@
+name: Secure CI Pipeline
+on: [push, pull_request]
+
+jobs:
+  security-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt bandit pip-audit pytest
+      - run: bandit -r myapp/
+      - run: pip-audit
+      - run: pytest --disable-warnings
